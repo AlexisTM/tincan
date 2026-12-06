@@ -37,7 +37,7 @@ if [ -z "$bundle" ]; then
   done
 fi
 if [ -z "$bundle" ] || [ ! -x "$bundle/tincan" ]; then
-  echo "No Tincan bundle found. Build one first: make linux" >&2
+  echo "No Tincan bundle found. Build one first: make tincan-linux (in flauk)" >&2
   exit 1
 fi
 

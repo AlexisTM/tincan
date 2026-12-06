@@ -22,9 +22,9 @@ This repo is the Flutter app; the transport lives in subdirectories:
   + binary file chunks over one tunnel TCP stream, JSON event queue,
   request gating and the accepted/blocked roster); `cshared/` exports
   it as a C library for Dart FFI.
-- `tailcat/` — checkout of the upstream transport library (`replace`d
-  into gobridge). It is not vendored here; clone it beside the app:
-  `git clone https://github.com/tailscale/tailcat`
+- `tailcat/` — the transport library, a git submodule (`replace`d
+  into gobridge). Clone with `--recurse-submodules`, or run
+  `git submodule update --init` after a plain clone.
 - `brand/` — logos and the palette. `brand/generate-icons.sh`
   regenerates the app icons and in-app assets from `logo-color.svg`
   (needs rsvg-convert and ImageMagick).
@@ -90,37 +90,26 @@ an image file instead (no camera plugin there).
 
 ### Release builds
 
-Release signing reads `android/key.properties`, which is not in the
-repo. Without it Gradle falls back to the debug key, which Play rejects:
+Builds, signing and releases run from the flauk
+checkout this repo sits in; `make tincan` there lists the targets, the
+extra ones are in `flauk.mk`:
 
 ```sh
-keytool -genkey -v -keystore ~/tincan-upload.jks -keyalg RSA \
-        -keysize 2048 -validity 10000 -alias upload
-cat > android/key.properties <<EOF
-storeFile=$HOME/tincan-upload.jks
-storePassword=…
-keyAlias=upload
-keyPassword=…
-EOF
-flutter build appbundle   # Play wants an .aab, not the split APKs
+make tincan-aab                      # Play wants an .aab, not the split APKs
+make tincan-release VERSION=1.0.1    # check, bundle, changelog, tag, GitHub release
+make tincan-publish PLAY_KEY=~/keys/play.json
 ```
 
-Keep that keystore backed up: with Play App Signing it is the upload
-key, and losing it means asking Google to reset it.
-
-Machine note: this box exports the deprecated `ANDROID_SDK_HOME`
-pointing at the SDK, which the Android Gradle plugin rejects (it means
-"preferences folder" to AGP). Until that export is removed from the
-shell profile, build with:
-
-```sh
-env -u ANDROID_SDK_HOME ANDROID_USER_HOME=$HOME/.android-user flutter build apk --split-per-abi
-```
+Release signing reads flauk's `signing/default.properties` (the shared
+Aukmind upload key), not in any repo. Without it Gradle falls back to
+the debug key, which Play rejects. Keep that keystore backed up: with
+Play App Signing it is the upload key, and losing it means asking
+Google to reset it.
 
 ### Store images
 
 ```sh
-tool/store/store.sh
+make tincan-store
 ```
 
 Renders the app with demo chats (`tool/store/screens_test.dart`, people

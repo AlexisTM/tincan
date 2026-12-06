@@ -99,11 +99,11 @@ windows/flutter/ephemeral/
 lib/generated_plugin_registrant.dart
 
 # ── This project ─────────────────────────────────────────────────────
-# The upstream transport, cloned separately (see README); it carries
-# its own git history and is not ours to vendor.
-/tailcat/
 # Scratch space.
 /scratch/
 *.orig
 *.rej
 .puffins/
+
+# Written by flauk (make link).
+pubspec_overrides.yaml

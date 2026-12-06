@@ -1,0 +1,3 @@
+[submodule "tailcat"]
+	path = tailcat
+	url = git@github.com:AlexisTM/tailcat.git

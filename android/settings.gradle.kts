@@ -9,6 +9,13 @@ pluginManagement {
         }
 
     includeBuild("$flutterSdkPath/packages/flutter_tools/gradle")
+    // Shared Android config, AGP and Kotlin versions: the flauk checkout this app sits in.
+    includeBuild(
+        generateSequence(settingsDir) { it.parentFile }
+            .map { it.resolve("android/build-logic") }
+            .firstOrNull { it.resolve("settings.gradle.kts").isFile }?.path
+            ?: error("flauk not found above $settingsDir: clone this repo inside flauk"),
+    )
 
     repositories {
         google()
@@ -19,9 +26,7 @@ pluginManagement {
 
 plugins {
     id("dev.flutter.flutter-plugin-loader") version "1.0.0"
-    id("com.android.application") version "9.4.1" apply false
-    // Pins the Kotlin that AGP's built-in Kotlin compiles with.
-    id("org.jetbrains.kotlin.android") version "2.4.21" apply false
+    id("flauk.android")
 }
 
 include(":app")
