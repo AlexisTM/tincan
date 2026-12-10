@@ -1,0 +1,4 @@
+libmdk, Copyright (c) Wang Bin.
+
+Plays video in Tincan, through the fvp package. Free to use in Flutter apps, commercial
+ones included, under the licence fvp ships with. See https://github.com/wang-bin/mdk-sdk

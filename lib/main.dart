@@ -6,6 +6,7 @@ import 'package:fvp/fvp.dart' as fvp;
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
+import 'src/about/bundled_licenses.dart';
 import 'src/app_state.dart';
 import 'src/bridge.dart';
 import 'src/theme.dart';
@@ -16,6 +17,7 @@ import 'src/vault.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
+  addBundledLicenses();
   // Android keeps the stock ExoPlayer backend; desktop has none without this.
   fvp.registerWith(options: {'platforms': ['linux', 'windows']});
   runApp(const TincanApp());

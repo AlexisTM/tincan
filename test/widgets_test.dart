@@ -8,6 +8,7 @@ import 'package:tincan/src/background.dart';
 import 'package:tincan/src/bridge.dart';
 import 'package:tincan/src/models.dart';
 import 'package:tincan/src/theme.dart';
+import 'package:tincan/src/ui/about_section.dart';
 import 'package:tincan/src/ui/blocked_dialog.dart';
 import 'package:tincan/src/ui/home_screen.dart';
 import 'package:tincan/src/ui/new_chat_dialog.dart';
@@ -337,6 +338,7 @@ void main() {
     await tester.tap(find.text('Advanced'));
     await tester.pump();
     expect(find.text('Relay'), findsOneWidget);
+    expect(find.byType(AboutSection), findsOneWidget);
   });
 
   testWidgets('changing the relay asks first, since it changes the ID', (tester) async {
@@ -349,6 +351,8 @@ void main() {
     await tester.tap(find.text('Advanced'));
     await tester.pump();
     await tester.enterText(find.widgetWithText(TextField, 'Relay'), 'relay.example.com');
+    await tester.ensureVisible(find.text('Save'));
+    await tester.pump();
     await tester.tap(find.text('Save'));
     await tester.pump();
     expect(find.text('Change the relay?'), findsOneWidget);

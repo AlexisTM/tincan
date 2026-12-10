@@ -6,6 +6,7 @@ import '../files.dart';
 import '../settings.dart';
 import '../theme.dart';
 import '../vault.dart';
+import 'about_section.dart';
 import 'radio_row.dart';
 import 'text_input.dart';
 import 'toast.dart';
@@ -418,6 +419,8 @@ class _SettingsDialogState extends State<SettingsDialog> {
                   Text('Changing it changes your Tincan ID.',
                       style: TextStyle(fontSize: 12, height: 1.4, color: tc.inkFaint)),
                 ],
+                section('ABOUT'),
+                const AboutSection(),
                 if (_error != null) ...[
                   const SizedBox(height: 10),
                   Text(_error!, style: TextStyle(fontSize: 12.5, color: tc.danger)),
