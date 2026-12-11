@@ -54,15 +54,12 @@ void main() {
     expect(find.byType(LicensePage), findsOneWidget);
   });
 
-  test('go.txt splits into one entry per module', () {
-    final e = goLicenses('=== a/b\nMIT\n=== Go standard library\nBSD\nline 2\n').toList();
-    expect([for (final l in e) l.packages.single], ['a/b', 'Go standard library']);
-  });
 
   test('every bundled license loads, Go modules included', () async {
     TestWidgetsFlutterBinding.ensureInitialized();
     addBundledLicenses();
     final names = {await for (final l in LicenseRegistry.licenses) ...l.packages};
-    expect(names, containsAll([...bundledLicenses.keys, 'Go standard library', 'tailscale.com', 'github.com/tailscale/tailcat']));
+    expect(names, containsAll((await bundledLicenses()).keys));
+    expect(names, containsAll(['Go standard library', 'tailscale.com', 'github.com/tailscale/tailcat', 'FFmpeg']));
   });
 }

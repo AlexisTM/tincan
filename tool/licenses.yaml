@@ -1,0 +1,8 @@
+licenses:
+  Schibsted Grotesk: {asset: assets/licenses/schibsted-grotesk.txt}
+  IBM Plex Mono: {asset: assets/licenses/ibm-plex-mono.txt}
+  # Shipped by fvp with libmdk, without license files.
+  libmdk: {asset: assets/licenses/mdk.txt}
+  FFmpeg: {asset: assets/licenses/ffmpeg.txt}
+  libc++: {asset: assets/licenses/libcxx.txt}
+go: [gobridge]
